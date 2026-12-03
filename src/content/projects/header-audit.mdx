@@ -1,0 +1,41 @@
+---
+order: 2
+featured: true
+role: Design, build, security and testing. My own project.
+slab: '#123a40'
+cover: ../../assets/projects/ha-home.jpg
+coverAlt: The Header Audit home page on near-black. The headline "Security, in plain words." above a glass scan box with Website, Email domain, Suspicious email and Password tabs, between two tilted glass cards showing an example grade of A, 87 of 100, and a top fix.
+gallery:
+  - src: ../../assets/projects/ha-results.jpg
+    alt: Results for github.com. Four headers to fix, each with a plain-words line, the header's name and the points it costs, and a glass card with a cyan ring of twelve segments around a large A and 87 of 100.
+  - src: ../../assets/projects/ha-email.jpg
+    alt: The email check for github.com, headed "Can someone fake email from github.com?". SPF and DKIM to fix, DMARC and mail servers passed, and a ring around a large B.
+---
+
+## The brief
+
+After the Google Cybersecurity Certificate, and after setting security headers on the DSB site and this portfolio, I wanted a tool that checks them for anyone. It's mainly for recruiters to see what I know, but it had to be a tool that actually works: paste a web address, get a grade and the exact fix.
+
+## What I built
+
+- **Website check.** A score out of 100, each security header graded in plain words, the Content Security Policy checked line by line, and the exact line to add for Cloudflare, Netlify, nginx or Apache. The grade is a ring of twelve segments, one per header; hover a piece to see which header it is.
+- **Email check.** Looks up a domain's SPF, DMARC and DKIM over DNS-over-HTTPS and says whether someone could fake email from it. A second tab reads pasted email headers and points out signs of phishing.
+- **Password check.** Tells you whether a password has been in a known breach without sending it. Only the first five characters of its SHA-1 hash leave the page (the k-anonymity method Have I Been Pwned uses), with padding so the reply size gives nothing away.
+- **How it works.** A page that explains each step, how scoring works and why big sites often score low.
+
+It runs as one Cloudflare Worker in TypeScript with no framework, and 273 unit tests.
+
+## A server that fetches what strangers type
+
+A tool that fetches any address a visitor types is the textbook setup for server-side request forgery: someone asks it for a cloud metadata address or a machine on an internal network, and the server fetches it for them. So I wrote a threat model before calling it done.
+
+Only http and https on ports 80 and 443 get through. Names are looked up first, and the scan is refused if any address is private, internal or a cloud metadata address, including the disguised forms like an IPv4 address hidden inside IPv6. Redirects are never followed blindly: each hop goes through the same checks again, up to five. Because a Worker can't pin the address it checked, Cloudflare's "strictly public" setting sits behind all of that as a second layer. Scans are capped at 8 seconds, 256 KB and 10 a minute.
+
+The page follows its own advice. It sends a strict Content Security Policy with Trusted Types, and nothing is ever written into the page as raw HTML, so a hostile header value can't run as code. I checked the live site by hand: the metadata address and localhost are refused, other sites can't call the API, and a burst of 40 requests gets turned away.
+
+## What I'd do next
+
+- Check every page in Safari.
+- Add it to my CV.
+
+{/* TODO(musa): drafted from your design notes, threat model and README. Check it reads like you, and add anything you'd do next. Screenshots are from the live site, 3 Dec 2026. */}
