@@ -37,6 +37,8 @@ Everything the site still needs from you. Search the code for `TODO(musa)` for t
 ## 7. Journey (`src/data/work.ts`)
 - [ ] Check the timeline paragraphs (`short`, beside each card on /journey). Each joins your own story and learned text into one paragraph with nothing added; reword any that don't sound like you
 - [ ] Read the "what I learned" lines: they are condensed from your notes, so the "story" text too (`src/data/work.ts`), and fix any that don't sound like you
+- [ ] Check the drafted Header Audit and design-memory Journey text (`learned`, `short`, `story` in `src/data/work.ts`). I wrote them from your notes and README; reword anything that isn't you.
+- [ ] Check the three new case studies read like you: `header-audit.mdx`, `packet-story.mdx`, `design-memory.mdx` in `src/content/projects/`. Say if Packet story's code can go public so it can link to it.
 - [ ] Check the new The Lure Journey text (`learned` and the three `story` paragraphs in `src/data/work.ts`). It shows on /journey.
 
 ## 8. Content

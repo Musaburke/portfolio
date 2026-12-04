@@ -16,6 +16,9 @@ import afg from '../assets/projects/afg-home.jpg';
 import bta from '../assets/projects/bta-play.jpg';
 import lureHome from '../assets/journey/lure-home.jpg';
 import dtpDesk from '../assets/projects/dtp-desk.jpg';
+import haResults from '../assets/projects/ha-results.jpg';
+import psHome from '../assets/projects/ps-home.jpg';
+import dmVercel from '../assets/projects/dm-vercel.jpg';
 
 export type Work = {
   id: string;          // also the case study's filename (src/content/projects/<id>.mdx), if it has one
@@ -285,6 +288,71 @@ export const work: Work[] = [
         "At one point it felt laggy, and the first numbers said every frame took 33 milliseconds. That was my laptop's Low Power Mode capping the browser, not the site. The real problem was smaller: the graphics card set up each new part the first time it appeared, so now every part is drawn once while you're still on the desk. It holds 60 fps, and every number on the page links to its source.",
       ],
       skills: ['Three.js', 'GLSL shaders', 'Scroll animation', 'Performance profiling'],
+      polish: 3,
+    },
+  },
+  {
+    id: 'header-audit',
+    date: '2026-11',
+    title: 'Header Audit',
+    role: 'My own',
+    summary: 'Paste a web address to grade its security headers and CSP, with the exact fix for each. Also checks a domain\'s email security and whether a password has leaked, without sending it.',
+    stack: ['TypeScript', 'Cloudflare Workers', 'esbuild', 'Vitest'],
+    image: haResults,
+    alt: 'Header Audit results for github.com: four headers to fix on the left, each with a plain-words line and the points it costs, and a glass card on the right with a cyan ring of twelve segments around a large A and 87 of 100.',
+    host: 'header-audit.muburke07.workers.dev',
+    live: 'https://header-audit.muburke07.workers.dev',
+    repo: 'https://github.com/Musaburke/header-checker',
+    hue: '#5fe3ef', // Header Audit cyan
+    journey: {
+      // TODO(musa): drafted from your design notes and the threat model. Check it sounds like you.
+      learned: 'A server that fetches whatever a stranger types has to distrust every hop. And for a security tool, looking reliable beats looking clever.',
+      short: 'After setting security headers on my own sites, I built a tool that grades anyone\'s and gives the exact fix, then added email and password checks. It taught me that a server fetching whatever a stranger types has to distrust every hop, and that for a security tool, looking reliable beats looking clever.',
+      story: [
+        'Before this, security was something I set up on my own sites. Header Audit was the first tool I built that checks other people\'s, and the first that strangers can point at anything they like, so it had to hold up against them too.',
+        'Writing the threat model changed how I think about my own code. I stopped asking only what other sites were missing and started asking what an attacker could make my server do, then tested each answer on the live site.',
+        'The first look was a board of tiles that read as slop and was hard to get around, and a moon wrapped in glass rings looked like a busy cage. I cut both. For a security tool, professional and reliable comes first, and the design should never be the main thing.',
+      ],
+      skills: ['Security headers', 'Content Security Policy', 'SSRF defence', 'Threat modelling', 'Email authentication'],
+      polish: 3,
+    },
+  },
+  {
+    id: 'packet-story',
+    date: '2026-11',
+    title: 'Packet story',
+    role: 'My own',
+    summary: 'Type any website and watch one visit play out step by step: a real DNS lookup, then the handshake, the hello and the goodbye, in plain or technical words.',
+    stack: ['Astro', 'TypeScript', 'Web Workers', 'Cloudflare Pages'],
+    image: psHome,
+    alt: 'The first screen of Packet story on mushroom-brown paper: the headline "Watch a page load, step by step.", a box to type any website, and on the right one message taken apart into four stacked diamond layers, each labelled in plain words.',
+    host: 'packet-story.pages.dev',
+    live: 'https://packet-story.pages.dev',
+    repoNote: 'Private for now',
+    hue: '#bfb7aa', // mushroom paper
+  },
+  {
+    id: 'design-memory',
+    date: '2026-11',
+    title: 'design-memory',
+    role: 'My own',
+    summary: 'A design skill for Claude Code that learns your taste from about three minutes of rating screens, then runs a judge trained on your own calls.',
+    stack: ['Claude Code plugin', 'Node.js', 'Playwright', 'Three.js'],
+    image: dmVercel,
+    alt: 'The design-memory setup page on a green glass background, from a sample run. A clean white sample screen with a black triangle is being liked, with Calm, Clean layout and Feels premium tapped in the panel on the right, and the reasons liked and rejected so far gathered below.',
+    host: 'design-memory setup · sample run',
+    repo: 'https://github.com/Musaburke/design-memory',
+    hue: '#d9906c', // the orange dot in its logo
+    journey: {
+      // TODO(musa): drafted from the README. Check it sounds like you, and add what it taught you.
+      learned: 'Taste is easier to show than to describe: rated examples beat written rules. And a claim about an AI tool needs a test it was never tuned on.',
+      short: 'Every design skill I tried brought its own taste, so I built my first Claude Code skill: one that learns mine from rated screens and runs a judge trained on my own calls. It taught me that taste is easier to show than to describe, and that a claim about an AI tool needs a test it was never tuned on.',
+      story: [
+        'This was my first skill: a tool for how I work rather than a site for visitors. It changed how I build, because every page now starts from my own references and the calls I have already made, not someone else\'s house style.',
+        'Testing the judge taught me to measure an AI tool honestly. A score only counts on screens it was never tuned on, and written taste notes did worse than rated examples, so now I trust showing over describing.',
+        'Making it public meant thinking about other people\'s machines, not just mine: everything stays local, risky addresses are refused, and setup says plainly what it changes and how to undo it.',
+      ],
+      skills: ['Claude Code skills', 'Evaluation', 'Playwright', 'Prompt design'],
       polish: 3,
     },
   },

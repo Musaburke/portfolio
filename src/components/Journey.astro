@@ -158,7 +158,9 @@ const M = nodes.length + 1; // projects plus the future
 
     };
 
-    const onScroll = () => { if (inView && !ticking) { ticking = true; requestAnimationFrame(update); } };
+    // Every scroll schedules a frame while pinned, even if the observer below hasn't caught up yet:
+    // a fast fling back into the timeline once left a stop unlit until the next scroll.
+    const onScroll = () => { if (pinned && !ticking) { ticking = true; requestAnimationFrame(update); } };
     // Off screen there is nothing to move: skip the layout reads. One last update as it leaves keeps the end state right.
     new IntersectionObserver(([e]) => {
       const was = inView;
@@ -183,6 +185,8 @@ const M = nodes.length + 1; // projects plus the future
     reduce.addEventListener('change', setMode);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
+    window.addEventListener('scrollend', () => { last = -1; onScroll(); }); // settle: redraw the stop you landed on
+    window.addEventListener('pageshow', () => { last = -1; onScroll(); }); // back/forward cache
     setMode();
   }
 </script>
@@ -264,7 +268,6 @@ const M = nodes.length + 1; // projects plus the future
   .pinned .node {
     --d: 0; --ad: 0;
     position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 2;
-    perspective: 1400px;
     transform: translateY(calc(var(--d) * var(--gap)));
     opacity: calc(1 - var(--ad) * 0.34);
   }
@@ -281,7 +284,7 @@ const M = nodes.length + 1; // projects plus the future
     position: absolute; top: 0; width: var(--cw); max-width: none;
     --hold: calc(var(--d) * var(--gap) * -0.75); /* cancel most of the node's travel: the card stays near centre */
     translate: 0 calc(-50% + var(--hold)); /* follows the scroll exactly: no lag, no drop */
-    transform: rotateY(var(--swing)) scale(0.96); opacity: 0; visibility: hidden;
+    transform: perspective(1400px) rotateY(var(--swing)) scale(0.96); opacity: 0; visibility: hidden; /* perspective on the card: Safari can cull 3D children of a zero-size perspective parent */
     transition: opacity 300ms ease, transform 400ms var(--ease-out), visibility 0s linear 300ms;
   }
   .pinned .right .card { --swing: -14deg; transform-origin: left center; }
@@ -290,7 +293,7 @@ const M = nodes.length + 1; // projects plus the future
   .pinned .active .shotwrap { border-radius: 10px; box-shadow: 0 0 0 1.5px var(--hue), 0 30px 80px -30px var(--hue); /* taste-skill-ignore */ }
   .pinned .right .card { left: 60px; }
   .pinned .left .card { right: 60px; }
-  .pinned .active .card { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
+  .pinned .active .card { transform: perspective(1400px) rotateY(0deg) scale(1); opacity: 1; visibility: visible; transition-delay: 0s; }
   .pinned .card > :global(*) { opacity: 1 !important; transform: none !important; } /* reveal effect is for the list layout */
   .pinned .card { gap: 1rem; }
   .pinned .links :global(.btn) { min-height: 2.5rem; padding-left: 1.1rem; }

@@ -1,0 +1,41 @@
+---
+order: 14
+role: Design, build and testing. My own project.
+slab: '#1f2a2a'
+cover: ../../assets/projects/dm-vercel.jpg
+coverAlt: The design-memory setup page from a sample run, on a green glass background. A clean white sample screen with a black triangle is being liked, with Calm, Clean layout and Feels premium tapped in the panel on the right, a ring at 100%, and the reasons liked and rejected so far gathered in two piles below.
+gallery:
+  - src: ../../assets/projects/dm-raycast.jpg
+    alt: The setup page from a sample run, liking a black sample screen with red diagonal light and the headline "Your shortcut to everything." Bold type, Rich colour and Strong personality are tapped on the right.
+  - src: ../../assets/projects/dm-thinking.jpg
+    alt: The end of setup from a sample run, headed "Learning your taste". The liked and rejected screens are sorted into two groups, and below them three steps - naming what you like and reject (done), testing your judge on 6 hidden screens (in progress) and writing your taste note.
+---
+
+## The brief
+
+Most design skills bring their own taste, so everything comes out looking like everyone else's. I wanted a skill that builds the way I would: from my references, my own notes and the calls I've already made. So I made my first skill for Claude Code.
+
+## What I built
+
+- **A three-minute setup.** A local page where you rate about 24 real website screens: like, dislike or skip, with one key each, and tap a reason if you want. Rating costs no tokens, and you can add your own favourite sites.
+- **Building from your taste.** Every design job starts with a short interview, works from your references and keeps the first sample in the real build. It checks phone and desktop screenshots and how smoothly the page scrolls before you see anything.
+- **A judge that knows you.** A separate reviewer compares each milestone with screens you liked and rejected, then fixes or flags what you'd turn down. You choose whether it fixes, only advises, acts as a gatekeeper or stays off.
+- **It keeps learning.** Every piece of feedback becomes a dated lesson, and every verdict you give teaches the judge.
+
+It installs with one line as a Claude Code plugin, needs Node and Chrome, and is open source under the MIT licence.
+
+## Does the judge work?
+
+A judge is only useful if it agrees with you, so I tested it on a locked set of 20 screens that were never used for tuning. Learning from rated examples, it got 17 right. Judging from written taste notes got 11, and a rules checklist got 14. It caught 8 of the 10 bad screens and rejected none of the good ones, for about 21,000 tokens a run.
+
+Your own judge is tested the same way during setup, on six screens you rated but it never saw, so you know from day one whether it reads you.
+
+## Keeping it private
+
+Everything stays on your machine: screenshots, ratings and notes. When you add your own sites, private, local and login addresses are refused. The last step of setup says plainly that it will edit your Claude Code settings file and shows how to undo it.
+
+## What I'd do next
+
+- Support other coding agents, such as Cursor, Codex and Gemini CLI.
+
+{/* TODO(musa): drafted from the README and changelog. Check it reads like you. Screenshots are from a sample setup run with a throwaway data folder, 3 Dec 2026. */}
