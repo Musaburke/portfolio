@@ -59,7 +59,6 @@ export const work: Work[] = [
     hue: '#4fd18b', // News Flux green
     journey: {
       learned: 'How to work with a collaborator: committing, pushing and building one site together. Also my first proper go at React.',
-      // TODO(musa): check the timeline paragraphs (`short`). Each is your own story and learned text joined into one paragraph, nothing added.
       short: "A news aggregator I built with a friend: he made the news page, I made the weather, currency, NASA and crypto pages and designed the site. It taught me how to work with a collaborator, committing, pushing and building one site together, and it was my first proper go at React.",
       story: [
         'News Flux is a news aggregator I built with a friend. He made the news page. I made the weather, currency, NASA and crypto pages and designed the site.',
@@ -171,7 +170,6 @@ export const work: Work[] = [
     date: '2026-11',
     title: 'Design gallery',
     role: 'My own',
-    // TODO(musa): check this line.
     summary: 'The backgrounds, effects and building blocks I use on my sites, each one running live with its code a click away.',
     stack: ['Astro', 'TypeScript', 'Tailwind CSS', 'Three.js', 'Cloudflare'],
     image: gallery,
@@ -305,7 +303,6 @@ export const work: Work[] = [
     repo: 'https://github.com/Musaburke/header-checker',
     hue: '#5fe3ef', // Header Audit cyan
     journey: {
-      // TODO(musa): drafted from your design notes and the threat model. Check it sounds like you.
       learned: 'A server that fetches whatever a stranger types has to distrust every hop. And for a security tool, looking reliable beats looking clever.',
       short: 'After setting security headers on my own sites, I built a tool that grades anyone\'s and gives the exact fix, then added email and password checks. It taught me that a server fetching whatever a stranger types has to distrust every hop, and that for a security tool, looking reliable beats looking clever.',
       story: [
@@ -344,7 +341,6 @@ export const work: Work[] = [
     repo: 'https://github.com/Musaburke/design-memory',
     hue: '#d9906c', // the orange dot in its logo
     journey: {
-      // TODO(musa): drafted from the README. Check it sounds like you, and add what it taught you.
       learned: 'Taste is easier to show than to describe: rated examples beat written rules. And a claim about an AI tool needs a test it was never tuned on.',
       short: 'Every design skill I tried brought its own taste, so I built my first Claude Code skill: one that learns mine from rated screens and runs a judge trained on my own calls. It taught me that taste is easier to show than to describe, and that a claim about an AI tool needs a test it was never tuned on.',
       story: [

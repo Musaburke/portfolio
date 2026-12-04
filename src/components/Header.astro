@@ -106,10 +106,9 @@ const current = path.startsWith('/projects') ? 'projects' : path.startsWith('/jo
   .hdr.scrolled {
     padding-block: 0.7rem;
     background: var(--glass-bg);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
     backdrop-filter: blur(var(--glass-blur)) saturate(140%);
   }
-  :global(html.menu-open) .hdr { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :global(html.menu-open) .hdr { background: transparent; backdrop-filter: none; }
   .mono {
     display: inline-flex; gap: 0.02em;
     font-size: 1.5rem; font-weight: 500; letter-spacing: 0.02em; text-decoration: none;
@@ -160,7 +159,7 @@ const current = path.startsWith('/projects') ? 'projects' : path.startsWith('/jo
   :global(html:not(.js)) .drawer {
     display: flex; position: absolute; top: 0; bottom: auto; left: auto; right: var(--margin); z-index: 56;
     width: auto; padding: 1.1rem 0; transform: none;
-    background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: none;
+    background: none; backdrop-filter: none; border: 0; box-shadow: none;
   }
   @media (max-width: 760px) {
     :global(html:not(.js)) .drawer { top: 3.4rem; left: var(--margin); right: var(--margin); padding: 0; }
@@ -220,5 +219,12 @@ const current = path.startsWith('/projects') ? 'projects' : path.startsWith('/jo
     .drawer, .links li, .foot, .scrim { transition: none; }
     .links li, .foot { opacity: 1; transform: none; }
     :global(html.ready) .mono span { animation: none; }
+  }
+
+  /* Safari before 18 only knows the -webkit- name; its own rule so the minifier keeps it. */
+  @supports (-webkit-backdrop-filter: blur(1px)) {
+    .hdr.scrolled { -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%); }
+    :global(html.menu-open) .hdr { -webkit-backdrop-filter: none; }
+    :global(html:not(.js)) .drawer { -webkit-backdrop-filter: none; }
   }
 </style>
