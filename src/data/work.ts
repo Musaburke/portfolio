@@ -18,7 +18,7 @@ import lureHome from '../assets/journey/lure-home.jpg';
 import dtpDesk from '../assets/projects/dtp-desk.jpg';
 import haResults from '../assets/projects/ha-results.jpg';
 import psHome from '../assets/projects/ps-home.jpg';
-import dmGrid from '../assets/projects/dm-grid.jpg';
+import dmVercel from '../assets/projects/dm-vercel.jpg';
 
 export type Work = {
   id: string;          // also the case study's filename (src/content/projects/<id>.mdx), if it has one
@@ -338,8 +338,8 @@ export const work: Work[] = [
     role: 'My own',
     summary: 'A design skill for Claude Code that learns your taste from about three minutes of rating screens, then runs a judge trained on your own calls.',
     stack: ['Claude Code plugin', 'Node.js', 'Playwright', 'Three.js'],
-    image: dmGrid,
-    alt: 'The design-memory setup page on a green glass background: a sample screen to rate, Back, Dislike, Skip and Like buttons with their keys, a ring at 44% with likes and dislikes counted, and a column of rated screen thumbnails.',
+    image: dmVercel,
+    alt: 'The design-memory setup page on a green glass background, from a sample run. A clean white sample screen with a black triangle is being liked, with Calm, Clean layout and Feels premium tapped in the panel on the right, and the reasons liked and rejected so far gathered below.',
     host: 'design-memory setup · sample run',
     repo: 'https://github.com/Musaburke/design-memory',
     hue: '#d9906c', // the orange dot in its logo
