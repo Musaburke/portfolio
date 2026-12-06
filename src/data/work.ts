@@ -19,6 +19,7 @@ import dtpDesk from '../assets/projects/dtp-desk.jpg';
 import haResults from '../assets/projects/ha-results.jpg';
 import psHome from '../assets/projects/ps-home.jpg';
 import dmVercel from '../assets/projects/dm-vercel.jpg';
+import crewOverview from '../assets/projects/crew-overview.jpg';
 
 export type Work = {
   id: string;          // also the case study's filename (src/content/projects/<id>.mdx), if it has one
@@ -351,6 +352,21 @@ export const work: Work[] = [
       skills: ['Claude Code skills', 'Evaluation', 'Playwright', 'Prompt design'],
       polish: 3,
     },
+  },
+  {
+    id: 'crew',
+    date: '2026-12',
+    title: 'crew',
+    role: 'My own',
+    summary: 'A Claude Code plugin and team dashboard for people who each build with Claude in one repo: who is on what, clashes caught before they happen, every Claude kept off main.',
+    stack: ['Claude Code plugin', 'TypeScript', 'React', 'Cloudflare Workers', 'GitHub App'],
+    image: crewOverview,
+    alt: 'The crew dashboard Overview with sample data for a team called flight-finder: counts for Needs you, Due this week, Open pull requests and Free tasks, a Needs you list with a takeover request, a review and a clash, and team activity on the right.',
+    host: 'crew dashboard · sample data',
+    live: 'https://crew-dashboard.muburke07.workers.dev',
+    repo: 'https://github.com/Musaburke/crew',
+    hue: '#8fb8e8', // crew's blue accent
+    // TODO(musa): a journey block only if crew changed how you work (learned, short, story in your own words).
   },
 ];
 

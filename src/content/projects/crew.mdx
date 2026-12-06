@@ -1,0 +1,37 @@
+---
+order: 15
+role: Design, build, security and testing. My own project.
+slab: '#1d2a3a'
+cover: ../../assets/projects/crew-signin.jpg
+coverAlt: The crew sign-in page on near-black. The headline "Build together, clash-free." over a stepped fence of dark glass columns, with a blue "Sign in with GitHub" button and "See a sample team" beside it.
+gallery:
+  - src: ../../assets/projects/crew-members.jpg
+    alt: The Members page with sample data. Three people as coloured rings, Amira, Jon and Priya, joined by lines that mean they share a file, asked for a review or work in the same area, with a key underneath.
+  - src: ../../assets/projects/crew-handoffs.jpg
+    alt: The Notes page with sample data, on the Handoffs tab. A box to write a note to everyone or one person, five tabs to read notes, and two handoffs left by Claude, each with Done and Next.
+  - src: ../../assets/projects/crew-overview.jpg
+    alt: The dashboard Overview with sample data. Counts for Needs you, Due this week, Open pull requests and Free tasks, a Needs you list and the team's activity.
+---
+
+## The brief
+
+My friend and I each build with Claude Code in the same repo. Two Claudes would edit the same file, someone would commit straight to main, and nobody knew who had picked up which issue. I wanted every chat to start with the same picture of the team, a first impression that just works for a friend trying it, and something that costs very little to run.
+
+## What I built
+
+- **A Claude Code plugin.** Each chat starts with who is on what, clashes and reviews waiting. Starting a task checks for overlap with everyone's open work, then claims it with a branch and a draft pull request. A guard stops edits and pushes on main and asks before Claude changes someone else's area.
+- **A team dashboard.** Overview, tasks, pull requests, the plan as a roadmap, members and how their work meets, notes and history. Changes made there go straight to GitHub as you, checked against the same rules on fresh data, so nobody overwrites someone else's change.
+- **Handoffs that write themselves.** When a chat that did work ends, crew posts a handoff from git alone, with no model and no tokens: what was done, what's next, what to watch out for. A note to one person pings them on GitHub.
+- **A hosted version.** A Cloudflare Worker with a GitHub App for sign-in, so the dashboard works on a phone and can be added to the Home Screen.
+
+GitHub is the only store: tasks are issues, phases are milestones, notes are comments on one pinned issue.
+
+## Signing in without keeping anyone's keys
+
+I chose a GitHub App over a classic OAuth app because it asks for much less: issues to read and write, and only reading for pull requests and code, on just the repos a team installs it on. Each person signs in as themselves, so GitHub decides what they can see and change.
+
+The server stores nothing. The sign-in tokens are sealed with AES-GCM into a cookie that page scripts can't read, refreshed before they expire and revoked at GitHub on sign-out. Every call needs a header other sites can't send and must come from the page itself, sign-in is checked with a random state and never redirects anywhere but the dashboard, and both sign-in and the API are rate limited. I tested the live site with forged cookies, other origins and bad redirects, and each was refused.
+
+## What I'd do next
+
+- Instant updates through GitHub webhooks, if the 30-second refresh feels slow in use.
