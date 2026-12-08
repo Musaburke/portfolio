@@ -19,6 +19,7 @@ import dtpDesk from '../assets/projects/dtp-desk.jpg';
 import haResults from '../assets/projects/ha-results.jpg';
 import psHome from '../assets/projects/ps-home.jpg';
 import dmVercel from '../assets/projects/dm-vercel.jpg';
+import crewOverview from '../assets/projects/crew-overview.jpg';
 
 export type Work = {
   id: string;          // also the case study's filename (src/content/projects/<id>.mdx), if it has one
@@ -351,6 +352,20 @@ export const work: Work[] = [
       skills: ['Claude Code skills', 'Evaluation', 'Playwright', 'Prompt design'],
       polish: 3,
     },
+  },
+  {
+    id: 'crew',
+    date: '2026-12',
+    title: 'crew',
+    role: 'My own',
+    summary: 'A Claude Code plugin and team dashboard for people who each build with Claude in one GitHub repo: who is on what, clashes caught before they happen, and everyone kept off main.',
+    stack: ['TypeScript', 'React', 'Vite', 'Cloudflare Workers', 'Node.js', 'GitHub API', 'Claude Code plugin'],
+    image: crewOverview,
+    alt: 'The crew dashboard overview on a sample team: a greeting, counts of tasks due this week, open pull requests and free tasks, and a list of what needs you.',
+    host: 'crew · sample data',
+    live: 'https://crew-dashboard.muburke07.workers.dev',
+    repo: 'https://github.com/Musaburke/crew',
+    hue: '#8fb8e8', // crew's blue
   },
 ];
 
