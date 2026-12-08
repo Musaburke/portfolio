@@ -22,7 +22,7 @@ Everything the site still needs from you. Search the code for `TODO(musa)` for t
 - [ ] `src/content/projects/the-lure.mdx`: check it reads like you, and confirm the "about 75 brands" and "UK figures" lines
 
 ## 4. crew (added 8 Dec 2026)
-- [ ] `src/content/projects/crew.mdx`: drafted from the crew README. Check it reads like you, and fill "What I'd do next".
+- [ ] `src/content/projects/crew.mdx`: drafted from the crew README. Check it reads like you.
 - [ ] `src/data/work.ts`: date is `2026-12` (the repo's first commit); change it if you started earlier. Not on Journey yet: add a `journey` block (learned, short, story, polish) in your own words if it changed how you work.
 - [ ] Screenshots are the sample team captured at 1440x900 from a local build. Recapture once the settings page and dashboard changes land (`src/assets/projects/crew-*.jpg`).
 
