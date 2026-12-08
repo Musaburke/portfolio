@@ -21,6 +21,11 @@ Everything the site still needs from you. Search the code for `TODO(musa)` for t
 - [ ] `src/data/work.ts`: check the one-line `summary` on News Flux, Islamic Tools Hub, the Prof Hussein site and the Design gallery (shown on the All work page; the Design gallery line is a draft from your Brain note)
 - [ ] `src/content/projects/the-lure.mdx`: check it reads like you, and confirm the "about 75 brands" and "UK figures" lines
 
+## 4. crew (added 8 Dec 2026)
+- [ ] `src/content/projects/crew.mdx`: drafted from the crew README. Check it reads like you.
+- [ ] `src/data/work.ts`: date is `2026-12` (the repo's first commit); change it if you started earlier. Not on Journey yet: add a `journey` block (learned, short, story, polish) in your own words if it changed how you work.
+- [ ] Screenshots are the sample team captured at 1440x900 from a local build. Recapture once the settings page and dashboard changes land (`src/assets/projects/crew-*.jpg`).
+
 ## 5. Your own screenshots (replaces the ones I captured)
 - [ ] Size: 1440x900, JPEG or PNG. Name `<project>-<page>.jpg`, put in `src/assets/projects/`.
 - [x] DSB: areas, reviews, carpet section, contact captured from the live site

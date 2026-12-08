@@ -1,0 +1,40 @@
+---
+order: 1
+featured: true
+role: Design, build and testing. My own project.
+slab: '#1d2b3d'
+cover: ../../assets/projects/crew-home.jpg
+coverAlt: The crew sign-in page on near-black, with the headline "Build together, clash-free.", a Sign in with GitHub button and a See a sample team button, in front of a stepped fence of dark glass columns.
+gallery:
+  - src: ../../assets/projects/crew-overview.jpg
+    alt: The crew dashboard on a sample team called flight-finder. A greeting says nine things need Amira, above three counts for tasks due this week, open pull requests and free tasks, and a list of what needs her.
+  - src: ../../assets/projects/crew-plan.jpg
+    alt: The Plan page on sample data. A roadmap of three phases, Search works, Results people trust and Launch beta, with a "You are here" marker on the first, and each phase's tasks listed below it.
+  - src: ../../assets/projects/crew-notes.jpg
+    alt: The Notes page on sample data. Tabs for notes to you, the team, threads and handoffs, above cards for a note from Jon, a handoff Jon's Claude wrote when its chat ended, a decision and an away note from Priya.
+---
+
+{/* TODO(musa): drafted from the crew README. Check it reads like you, and say if the brief below is the real reason you built it. */}
+
+## The brief
+
+When two or three people each have Claude Code writing in the same repo, things collide: two Claudes edit the same file, someone commits straight to `main`, and nobody knows who picked up which issue. crew puts a few plain rules in place and makes every session start with the same picture of the team. It's for teams who each build with Claude Code in one GitHub repo.
+
+## What I built
+
+- **A Claude Code plugin.** Every session opens with who is on what, clashes, reviews waiting and what is free to pick up. Before a task starts it checks everyone's open work and stops if it would touch files someone else is changing. Starting a task pushes a branch and opens a draft pull request, so the team sees the claim at once.
+- **A guard on every edit.** No edits, commits or pushes on `main`, and no force-pushes. Before Claude changes a file in someone else's area, it asks.
+- **A team dashboard.** Overview, tasks, pull requests, a roadmap, members, notes and history, live from GitHub. It runs on your own computer, or hosted so it works on any device, including a phone. A sample team on the sign-in page lets anyone try it first.
+- **Handoffs and notes.** When a chat that worked on a task ends, crew posts a handoff (what's done, what's next, what to watch out for) written from git alone, with no model and no tokens. A note to one person pings them on GitHub.
+
+GitHub is the only store: tasks are issues, phases are milestones and notes are comments on a pinned board issue. The dashboard is React and TypeScript, the hosted version is a Cloudflare Worker, and the plugin runs on Node.
+
+## One store, no accounts of my own
+
+I didn't want a second database to keep in step with GitHub, or a server holding people's tokens. So the hosted dashboard stores nothing: sign-in lives in an encrypted cookie in your browser, signing out revokes it, and it acts as each person with their own GitHub access, only on repos the crew GitHub App is installed on.
+
+Because everything is a GitHub issue or a comment, two people can edit at once, so every change is checked again against fresh GitHub data before it's written, and nobody overwrites someone else's work. Leads can change the plan and anyone's tasks; everyone else changes their own, and the same rule holds in the dashboard and through Claude.
+
+## What I'd do next
+
+I want to keep building things that are secure, that I can stand behind, and that people would actually use. crew is the closest I've got so far, so the next step is real teams using it and telling me what's missing.
